@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="measy — Vos fournisseurs vous coûtent trop cher. On vous le prouve en 24h. Déposez vos factures, recevez votre rapport d'économies.">
+<meta property="og:title" content="measy — Économisez sur vos achats fournisseurs">
+<meta property="og:description" content="Déposez vos factures. On compare vos fournisseurs et on vous dit exactement ce que vous perdez — en euros, produit par produit.">
+<meta property="og:type" content="website">
+<title>measy — Vos fournisseurs vous coûtent trop cher</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+:root {
+  --ink: #0D0D12;
+  --cloud: #F5F4F0;
+  --primary: #5B5FEF;
+  --primary-light: #EEEFFE;
+  --accent: #00C9A7;
+  --accent-light: #E6FBF7;
+  --muted: #9090A0;
+  --surface: #fff;
+  --danger: #E05252;
+  --grey: #EDEAE4;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; color:var(--ink); background:var(--surface); overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(255,255,255,0.93);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  padding:0 40px; height:62px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav-logo { display:flex; align-items:center; gap:9px; }
+.nav-word { font-family:'Fraunces',serif; font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-0.02em; }
+.nav-cta {
+  background:var(--primary); color:#fff;
+  font-size:13px; font-weight:600;
+  padding:9px 20px; border-radius:100px;
+  border:none; cursor:pointer; transition:opacity 0.2s;
+}
+.nav-cta:hover { opacity:0.85; }
+
+/* HERO */
+.hero {
+  min-height:100vh;
+  background:var(--ink);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:100px 24px 80px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:-200px; left:50%; transform:translateX(-50%);
+  width:800px; height:800px; border-radius:50%;
+  background:radial-gradient(circle, rgba(91,95,239,0.25) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero::after {
+  content:'';
+  position:absolute; bottom:-100px; right:-100px;
+  width:400px; height:400px; border-radius:50%;
+  background:radial-gradient(circle, rgba(0,201,167,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:100px; padding:7px 16px;
+  font-size:12px; font-weight:500; color:rgba(255,255,255,0.7);
+  margin-bottom:32px;
+}
+.hero-badge span { color:var(--accent); font-weight:600; }
+.hero-title {
+  font-family:'Fraunces',serif;
+  font-size:clamp(36px,6vw,68px);
+  font-weight:700; line-height:1.05;
+  color:#fff; letter-spacing:-0.03em;
+  margin-bottom:24px; max-width:800px;
+}
+.hero-title em { font-style:italic; color:var(--accent); }
+.hero-sub {
+  font-size:clamp(15px,2vw,18px);
+  color:rgba(255,255,255,0.55);
+  line-height:1.7; font-weight:300;
+  max-width:520px; margin:0 auto 40px;
+}
+.hero-sub strong { color:rgba(255,255,255,0.85); font-weight:500; }
+.hero-actions { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.btn-primary {
+  background:var(--primary); color:#fff;
+  font-size:15px; font-weight:600;
+  padding:16px 36px; border-radius:100px;
+  border:none; cursor:pointer;
+  transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+  box-shadow:0 8px 32px rgba(91,95,239,0.4);
+  text-decoration:none;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(91,95,239,0.5); }
+.hero-reassurance { display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center; }
+.reassurance-item { display:flex; align-items:center; gap:6px; font-size:12px; color:rgba(255,255,255,0.4); }
+.reassurance-item::before { content:'✓'; color:var(--accent); font-weight:700; }
+
+/* STATS */
+.stats {
+  background:var(--primary); padding:32px 40px;
+  display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+}
+.stat { flex:1; min-width:160px; max-width:220px; text-align:center; padding:16px 24px; border-right:1px solid rgba(255,255,255,0.12); }
+.stat:last-child { border-right:none; }
+.stat-value { font-family:'Fraunces',serif; font-size:36px; font-weight:700; color:#fff; letter-spacing:-0.03em; line-height:1; }
+.stat-value span { color:var(--accent); }
+.stat-label { font-size:12px; color:rgba(255,255,255,0.55); margin-top:6px; font-weight:300; }
+
+/* SECTIONS */
+section { padding:100px 24px; }
+.section-eyebrow { font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--primary); margin-bottom:16px; text-align:center; }
+.section-title { font-family:'Fraunces',serif; font-size:clamp(28px,4vw,44px); font-weight:700; line-height:1.1; letter-spacing:-0.02em; text-align:center; margin-bottom:16px; }
+.section-title em { font-style:italic; color:var(--primary); }
+.section-sub { font-size:16px; color:var(--muted); line-height:1.7; font-weight:300; text-align:center; max-width:480px; margin:0 auto 60px; }
+
+/* HOW */
+.how { background:var(--cloud); }
+.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; max-width:900px; margin:0 auto; }
+.step { background:var(--surface); border-radius:20px; padding:36px 32px; border:1px solid rgba(0,0,0,0.06); position:relative; overflow:hidden; }
+.step::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--primary); }
+.step-num { font-family:'Fraunces',serif; font-size:48px; font-weight:700; color:var(--primary-light); line-height:1; margin-bottom:16px; }
+.step-icon { width:44px; height:44px; border-radius:12px; background:var(--primary-light); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:20px; }
+.step-title { font-family:'Fraunces',serif; font-size:18px; font-weight:700; margin-bottom:10px; }
+.step-desc { font-size:14px; color:var(--muted); line-height:1.65; font-weight:300; }
+.step-badge { display:inline-block; background:var(--accent-light); color:var(--accent); font-size:11px; font-weight:700; padding:4px 10px; border-radius:100px; margin-top:16px; }
+
+/* PROOF */
+.proof { background:var(--surface); }
+.proof-inner { max-width:960px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+@media(max-width:700px){ .proof-inner { grid-template-columns:1fr; } }
+.proof-card { background:var(--ink); border-radius:24px; padding:32px; position:relative; overflow:hidden; }
+.proof-card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(91,95,239,0.3) 0%, transparent 70%); }
+.proof-restaurant { font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:20px; }
+.proof-amount { font-family:'Fraunces',serif; font-size:56px; font-weight:700; color:var(--accent); letter-spacing:-0.03em; line-height:1; }
+.proof-period { font-size:13px; color:rgba(255,255,255,0.4); margin-top:6px; font-weight:300; }
+.proof-items { margin-top:24px; display:flex; flex-direction:column; gap:10px; }
+.proof-item { background:rgba(255,255,255,0.06); border-radius:10px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+.proof-item-name { font-size:12px; color:rgba(255,255,255,0.6); }
+.proof-item-eco { font-size:13px; color:var(--accent); font-weight:700; }
+.proof-text h3 { font-family:'Fraunces',serif; font-size:28px; font-weight:700; line-height:1.2; margin-bottom:16px; }
+.proof-text h3 em { font-style:italic; color:var(--primary); }
+.proof-text p { font-size:15px; color:var(--muted); line-height:1.7; font-weight:300; margin-bottom:24px; }
+.proof-list { display:flex; flex-direction:column; gap:12px; }
+.proof-list-item { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--ink); line-height:1.5; }
+.proof-list-item::before { content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; margin-top:1px; }
+
+/* FOR WHO */
+.forwho { background:var(--cloud); }
+.forwho-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; max-width:800px; margin:0 auto; }
+.forwho-card { background:var(--surface); border-radius:16px; padding:28px 20px; text-align:center; border:1px solid rgba(0,0,0,0.06); transition:all 0.2s; }
+.forwho-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,0.08); }
+.forwho-icon { font-size:32px; margin-bottom:12px; }
+.forwho-name { font-family:'Fraunces',serif; font-size:15px; font-weight:700; margin-bottom:6px; }
+.forwho-desc { font-size:12px; color:var(--muted); font-weight:300; line-height:1.5; }
+
+/* CTA */
+.cta-section { background:var(--primary); padding:100px 24px; text-align:center; position:relative; overflow:hidden; }
+.cta-section::before { content:''; position:absolute; top:-200px; left:50%; transform:translateX(-50%); width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%); }
+.cta-section .section-title { color:#fff; }
+.cta-section .section-sub { color:rgba(255,255,255,0.6); }
+.form-wrap { max-width:520px; margin:0 auto; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:36px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+@media(max-width:500px){ .form-row { grid-template-columns:1fr; } }
+.form-input { width:100%; padding:14px 16px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15); border-radius:12px; color:#fff; font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:all 0.2s; }
+.form-input::placeholder { color:rgba(255,255,255,0.35); }
+.form-input:focus { border-color:var(--accent); background:rgba(255,255,255,0.15); }
+.form-full { grid-column:1/-1; }
+.upload-zone { width:100%; padding:24px; background:rgba(255,255,255,0.06); border:2px dashed rgba(255,255,255,0.2); border-radius:12px; text-align:center; cursor:pointer; transition:all 0.2s; margin-bottom:12px; }
+.upload-zone:hover { border-color:var(--accent); background:rgba(0,201,167,0.08); }
+.upload-icon { font-size:28px; margin-bottom:8px; }
+.upload-text { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.5; }
+.upload-text strong { color:#fff; display:block; font-size:14px; margin-bottom:4px; }
+.btn-submit { width:100%; padding:16px; background:var(--accent); color:var(--ink); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:700; border-radius:12px; border:none; cursor:pointer; transition:all 0.2s; margin-top:4px; }
+.btn-submit:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(0,201,167,0.4); }
+.form-note { font-size:11px; color:rgba(255,255,255,0.35); text-align:center; margin-top:12px; line-height:1.5; }
+
+/* FOOTER */
+footer { background:var(--ink); padding:40px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.footer-logo { display:flex; align-items:center; gap:8px; }
+.footer-word { font-family:'Fraunces',serif; font-size:18px; font-weight:700; color:#fff; letter-spacing:-0.02em; }
+.footer-copy { font-size:12px; color:rgba(255,255,255,0.25); }
+.footer-tagline { font-size:12px; color:rgba(255,255,255,0.3); font-weight:300; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="9" fill="#5B5FEF"/>
+      <path d="M9 23 L13 13 L18 20 L23 13 L27 23" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="27" cy="23" r="2" fill="#00C9A7"/>
+    </svg>
+    <span class="nav-word">measy</span>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Déposer mes factures →</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🇫🇷 Conçu pour les restaurateurs français · <span>Résultat en 24h</span></div>
+  <h1 class="hero-title">Vos fournisseurs<br>vous coûtent trop cher.<br><em>On vous le prouve.</em></h1>
+  <p class="hero-sub">Déposez vos factures. On analyse, on compare vos fournisseurs, et on vous envoie un rapport avec <strong>exactement ce que vous perdez</strong> — en euros, produit par produit.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">📂 Déposer mes factures gratuitement</button>
+    <div class="hero-reassurance">
+      <div class="reassurance-item">Sans engagement</div>
+      <div class="reassurance-item">Résultat en 24h</div>
+      <div class="reassurance-item">100% confidentiel</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-value"><span>−23%</span></div><div class="stat-label">d'économies détectées en moyenne dès le 1er mois</div></div>
+  <div class="stat"><div class="stat-value">185 <span style="font-size:22px">€</span></div><div class="stat-label">économisés par mois en moyenne par restaurant</div></div>
+  <div class="stat"><div class="stat-value">3</div><div class="stat-label">fournisseurs comparés automatiquement par produit</div></div>
+  <div class="stat"><div class="stat-value">24<span style="font-size:22px">h</span></div><div class="stat-label">pour recevoir votre rapport complet après dépôt</div></div>
+</div>
+
+<section class="how">
+  <div class="section-eyebrow">Comment ça marche</div>
+  <h2 class="section-title">Simple comme<br><em>envoyer un message.</em></h2>
+  <p class="section-sub">Pas de logiciel à installer. Pas de formation. Juste vos factures et un rapport clair 24h plus tard.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📂</div>
+      <div class="step-title">Vous déposez vos factures</div>
+      <div class="step-desc">Importez vos factures fournisseurs directement sur measy — Metro, Central D, Khadispal, ou tout autre fournisseur. PDF, photo, scan : on accepte tout.</div>
+      <div class="step-badge">⚡ 2 minutes chrono</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">On analyse tout pour vous</div>
+      <div class="step-desc">Notre équipe compare chaque produit entre vos fournisseurs et détecte les écarts de prix. On calcule exactement ce que vous auriez économisé.</div>
+      <div class="step-badge">⏱ Résultat en 24h</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">📊</div>
+      <div class="step-title">Vous recevez votre rapport</div>
+      <div class="step-desc">Un rapport clair, en euros, produit par produit. Vous voyez exactement où acheter moins cher — chez des fournisseurs que vous utilisez déjà.</div>
+      <div class="step-badge">💰 Économies réelles</div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="section-eyebrow">La preuve par les chiffres</div>
+  <h2 class="section-title">Un vrai rapport.<br><em>De vraies économies.</em></h2>
+  <p class="section-sub">Voici ce qu'on a détecté pour un restaurant Grenoble en analysant 2,5 mois de factures.</p>
+  <div class="proof-inner">
+    <div class="proof-card">
+      <div class="proof-restaurant">Exemple · Restaurant Grenoble</div>
+      <div class="proof-amount">462 €</div>
+      <div class="proof-period">économisés sur 2,5 mois · soit 185 €/mois</div>
+      <div class="proof-items">
+        <div class="proof-item"><span class="proof-item-name">Twisters 2.5kg (Metro → Central D)</span><span class="proof-item-eco">−397 €</span></div>
+        <div class="proof-item"><span class="proof-item-name">Sauce Heinz Bacon (Metro → Khadispal)</span><span class="proof-item-eco">−39 €</span></div>
+        <div class="proof-item"><span class="proof-item-name">Emmental 1kg (Metro → Central D)</span><span class="proof-item-eco">−22 €</span></div>
+        <div class="proof-item"><span class="proof-item-name">Crème Président 1L (Metro → Central D)</span><span class="proof-item-eco">−4 €</span></div>
+      </div>
+    </div>
+    <div class="proof-text">
+      <h3>Le même produit. Chez un fournisseur que vous connaissez.<br><em>20% moins cher.</em></h3>
+      <p>Vous n'avez pas besoin de changer de fournisseur ni de renégocier quoi que ce soit. measy détecte les opportunités parmi vos fournisseurs existants.</p>
+      <div class="proof-list">
+        <div class="proof-list-item">Comparaison produit par produit sur toutes vos factures</div>
+        <div class="proof-list-item">Économies calculées en euros, pas en pourcentages flous</div>
+        <div class="proof-list-item">Évolution des prix mois par mois sur vos achats</div>
+        <div class="proof-list-item">Marges brutes par produit de votre carte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="forwho">
+  <div class="section-eyebrow">Pour qui</div>
+  <h2 class="section-title">Pour tous ceux qui<br><em>achètent pour cuisiner.</em></h2>
+  <p class="section-sub">Si vous avez des factures fournisseurs, measy peut vous faire économiser.</p>
+  <div class="forwho-grid">
+    <div class="forwho-card"><div class="forwho-icon">🍔</div><div class="forwho-name">Fast-food</div><div class="forwho-desc">Volumes élevés, économies maximales</div></div>
+    <div class="forwho-card"><div class="forwho-icon">🍝</div><div class="forwho-name">Restaurant traditionnel</div><div class="forwho-desc">Carte variée, nombreux fournisseurs</div></div>
+    <div class="forwho-card"><div class="forwho-icon">🥗</div><div class="forwho-name">Brasserie & café</div><div class="forwho-desc">Boissons, épicerie, frais</div></div>
+    <div class="forwho-card"><div class="forwho-icon">🏪</div><div class="forwho-name">Franchise</div><div class="forwho-desc">Multi-sites, vision consolidée</div></div>
+    <div class="forwho-card"><div class="forwho-icon">🍕</div><div class="forwho-name">Pizzeria & snack</div><div class="forwho-desc">Achats réguliers, prix variables</div></div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="section-eyebrow" style="color:rgba(255,255,255,0.5)">Commencer maintenant</div>
+  <h2 class="section-title">Déposez vos factures.<br>On s'occupe du reste.</h2>
+  <p class="section-sub">Gratuit pour votre premier rapport. Aucun engagement.</p>
+  <div class="form-wrap">
+    <div class="form-row">
+      <input class="form-input" type="text" placeholder="Votre prénom">
+      <input class="form-input" type="text" placeholder="Nom du restaurant">
+    </div>
+    <div class="form-row">
+      <input class="form-input form-full" type="email" placeholder="Votre email">
+    </div>
+    <div class="upload-zone">
+      <div class="upload-icon">📂</div>
+      <div class="upload-text">
+        <strong>Glissez vos factures ici</strong>
+        PDF, photo ou scan · Metro, Central D, Khadispal...
+      </div>
+    </div>
+    <button class="btn-submit">Recevoir mon rapport gratuit →</button>
+    <div class="form-note">✓ Résultat sous 24h · ✓ 100% confidentiel · ✓ Sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="9" fill="#5B5FEF"/>
+      <path d="M9 23 L13 13 L18 20 L23 13 L27 23" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="27" cy="23" r="2" fill="#00C9A7"/>
+    </svg>
+    <span class="footer-word">measy</span>
+  </div>
+  <div class="footer-tagline">Vos fournisseurs vous coûtent trop cher. On vous le prouve.</div>
+  <div class="footer-copy">© 2026 measy · Grenoble, France</div>
+</footer>
+
+</body>
+</html>
